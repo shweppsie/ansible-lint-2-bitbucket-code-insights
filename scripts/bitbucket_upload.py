@@ -87,7 +87,17 @@ def submit_report(annotations):
 
     req = urllib.request.Request(url, method="POST",
                            data=jsondata, headers=headers)
-    response = urllib.request.urlopen(req)
+
+    try:
+        response = urllib.request.urlopen(req)
+    except urllib.error.HTTPError as e:
+        print('** Error **')
+        print(f"URL: {e.url}")
+        print(f"Reason: {e.reason}")
+        print(f"HTTP Code: {e.code}")
+        print(f"Body: " + e.fp.read().decode('UTF-8'))
+        exit(1)
+
     print(response.read().decode('UTF-8'))
 
 if __name__ == "__main__":
