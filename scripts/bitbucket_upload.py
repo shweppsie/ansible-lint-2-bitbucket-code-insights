@@ -1,12 +1,10 @@
 #!/usr/bin/env python3
 
 import argparse
-import xml.etree.cElementTree as ET
-import xml.dom.minidom as minidom
 import os
 import re
 import sys
-import signal
+import urllib
 
 def main():
 
