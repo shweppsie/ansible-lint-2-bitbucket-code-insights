@@ -1,0 +1,9 @@
+pipelines:
+  default:
+    - step:
+        name: Build
+        runs-on:
+          - linux.shell
+          - stage.build
+        script:
+          - /build_base_image.sh
