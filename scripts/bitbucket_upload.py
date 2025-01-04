@@ -5,6 +5,7 @@ import os
 import re
 import sys
 import urllib.request
+import json
 
 def main():
 
@@ -81,8 +82,11 @@ def submit_report(annotations):
       "Content-Type": "application/json"
     }
 
+    jsondata = json.dumps(annotations).encode('utf-8')
+    print(jsondata)
+
     req = urllib.request.Request(url, method="POST",
-                           data=annotations, headers=headers)
+                           data=jsondata, headers=headers)
     response = urllib.request.urlopen(req)
     print(response.read().decode('UTF-8'))
 
