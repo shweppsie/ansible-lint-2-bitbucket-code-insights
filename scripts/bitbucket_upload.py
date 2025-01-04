@@ -82,7 +82,7 @@ def submit_report(annotations):
       "Content-Type": "application/json"
     }
 
-    jsondata = json.dumps(annotations).encode('utf-8')
+    jsondata = json.dumps(annotations).encode('UTF-8')
     print(jsondata)
 
     req = urllib.request.Request(url, method="POST",
