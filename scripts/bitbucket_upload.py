@@ -54,6 +54,10 @@ def convert_annotations(
         line = int(line_match.group(2))
         message = line_match.group(3)
 
+        # max message limit is 450, make it clear when we truncate them
+        if len(message) > 450:
+            message = message[:447] + "..."
+
         annotations.append({
             "external_id": "ansible-lint-annotation%d" % (len(annotations)+1,),
             "title": "linting report",
