@@ -104,24 +104,27 @@ def submit_report(annotations):
             print(f"Body: " + e.fp.read().decode('UTF-8'))
         exit(1)
 
-    # submit annotations
-    jsondata = json.dumps(annotations).encode('UTF-8')
-    url = f"http://api.bitbucket.org/2.0/repositories/{repo_owner}/{repo_slug}/commit/{commit}/reports/ansible-lint-001/annotations"
-    req = urllib.request.Request(url, method="POST",
-                           data=jsondata, headers=headers)
+    while len(annotations) > 1:
+        # submit annotations in blocks of 100
+        jsondata = json.dumps(annotations[:100]).encode('UTF-8')
+        url = f"http://api.bitbucket.org/2.0/repositories/{repo_owner}/{repo_slug}/commit/{commit}/reports/ansible-lint-001/annotations"
+        req = urllib.request.Request(url, method="POST",
+                               data=jsondata, headers=headers)
 
-    try:
-        response = urllib.request.urlopen(req)
-    except urllib.error.HTTPError as e:
-        print('** Error **')
-        print(f"URL: {e.url}")
-        print(f"Reason: {e.reason}")
-        print(f"HTTP Code: {e.code}")
-        if e.fp is not None:
-            print(f"Body: " + e.fp.read().decode('UTF-8'))
-        exit(1)
+        try:
+            response = urllib.request.urlopen(req)
+        except urllib.error.HTTPError as e:
+            print('** Error **')
+            print(f"URL: {e.url}")
+            print(f"Reason: {e.reason}")
+            print(f"HTTP Code: {e.code}")
+            if e.fp is not None:
+                print(f"Body: " + e.fp.read().decode('UTF-8'))
+            exit(1)
 
-    print(response.read().decode('UTF-8'))
+        print(response.read().decode('UTF-8'))
+
+        annotations = annotations[100:]
 
 if __name__ == "__main__":
     input_file, prepend_path = main()
