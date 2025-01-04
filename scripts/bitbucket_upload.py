@@ -7,30 +7,6 @@ import sys
 import urllib.request
 import json
 
-def main():
-
-    parser = argparse.ArgumentParser(description='Process some integers.')
-
-    parser.add_argument(
-            dest="input_file",
-            action="store",
-            help="output from 'ansible-lint -p' command.",
-            type=argparse.FileType('r'),
-            default=sys.stdin
-        )
-    parser.add_argument(
-            "--path-prepend",
-            dest="prepend_path",
-            default="",
-            action="store",
-            help="Path to prepend files"
-        )
-
-    arguments = parser.parse_args()
-    prepend_path = arguments.prepend_path
-
-    return arguments.input_file, prepend_path
-
 def convert_annotations(input_file, prepend_path):
     ansible_lint_output = input_file.read().split("\n")
 
@@ -125,6 +101,28 @@ def submit_report(annotations):
         print(response.read().decode('UTF-8'))
 
         annotations = annotations[100:]
+
+def main() -> (str,str):
+    parser = argparse.ArgumentParser(description='Process some integers.')
+    parser.add_argument(
+            dest="input_file",
+            action="store",
+            help="output from 'ansible-lint -p' command.",
+            type=argparse.FileType('r'),
+            default=sys.stdin
+        )
+    parser.add_argument(
+            "--path-prepend",
+            dest="prepend_path",
+            default="",
+            action="store",
+            help="Path to prepend files"
+        )
+
+    arguments = parser.parse_args()
+    prepend_path = arguments.prepend_path
+
+    return arguments.input_file, prepend_path
 
 if __name__ == "__main__":
     input_file, prepend_path = main()
