@@ -6,8 +6,12 @@ import re
 import sys
 import urllib.request
 import json
+from typing import Any
 
-def convert_annotations(input_file, prepend_path):
+def convert_annotations(
+    input_file: str,
+    prepend_path: str
+) -> dict[str,Any]:
     ansible_lint_output = input_file.read().split("\n")
 
     annotations = []
@@ -43,7 +47,7 @@ def convert_annotations(input_file, prepend_path):
 
     return annotations
 
-def submit_report(annotations):
+def submit_report(annotations: dict[str,Any]):
     repo_owner = os.environ["BITBUCKET_REPO_OWNER"]
     repo_slug = os.environ["BITBUCKET_REPO_SLUG"]
     commit = os.environ["BITBUCKET_COMMIT"]
