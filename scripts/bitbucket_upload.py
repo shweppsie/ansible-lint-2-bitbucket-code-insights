@@ -4,7 +4,7 @@ import argparse
 import os
 import re
 import sys
-import urllib
+import urllib.request
 
 def main():
 
