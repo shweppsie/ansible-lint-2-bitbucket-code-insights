@@ -8,6 +8,21 @@ import urllib.request
 import json
 from typing import Any
 
+def process_http_exception(
+    e: urllib.error.HTTPError,
+    headers: dict[str,str],
+    payload: str,
+) -> None:
+    print('** Error **')
+    print(f"Headers: {headers}")
+    print(f"Payload: {payload}")
+    print(f"URL: {e.url}")
+    print(f"Reason: {e.reason}")
+    print(f"HTTP Code: {e.code}")
+    if e.fp is not None:
+        print(f"Body: " + e.fp.read().decode('UTF-8'))
+    exit(1)
+
 def convert_annotations(
     input_file: str,
     prepend_path: str
@@ -76,13 +91,9 @@ def submit_report(annotations: dict[str,Any]):
     try:
         response = urllib.request.urlopen(req)
     except urllib.error.HTTPError as e:
-        print('** Error **')
-        print(f"URL: {e.url}")
-        print(f"Reason: {e.reason}")
-        print(f"HTTP Code: {e.code}")
-        if e.fp is not None:
-            print(f"Body: " + e.fp.read().decode('UTF-8'))
-        exit(1)
+        process_http_exception(e, headers, jsondata)
+
+    print(response.read().decode('UTF-8'))
 
     while len(annotations) > 1:
         # submit annotations in blocks of 100
@@ -94,13 +105,7 @@ def submit_report(annotations: dict[str,Any]):
         try:
             response = urllib.request.urlopen(req)
         except urllib.error.HTTPError as e:
-            print('** Error **')
-            print(f"URL: {e.url}")
-            print(f"Reason: {e.reason}")
-            print(f"HTTP Code: {e.code}")
-            if e.fp is not None:
-                print(f"Body: " + e.fp.read().decode('UTF-8'))
-            exit(1)
+            process_http_exception(e, headers, jsondata)
 
         print(response.read().decode('UTF-8'))
 
