@@ -46,7 +46,9 @@ def convert_annotations(
         if not line_match:
             continue
 
-        filename = os.path.join(prepend_path, line_match.group(1))
+        # path must be relative
+        prepend_path = prepend_path.strip('/') + '/'
+        path = prepend_path.strip('/') + line_match.group(1).lstrip('/')
         line = int(line_match.group(2))
         message = line_match.group(3)
 
@@ -56,7 +58,7 @@ def convert_annotations(
             "annotation_type": "CODE_SMELL",
             "summary": message,
             "severity": "MEDIUM",
-            "path": filename,
+            "path": path,
             "line": line
         })
 
