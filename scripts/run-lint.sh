@@ -1,4 +1,5 @@
 #!/usr/bin/env sh
+
 # Note that this is sh and not bash!
 
 set -euo pipefail
