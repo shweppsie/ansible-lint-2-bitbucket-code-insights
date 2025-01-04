@@ -81,7 +81,7 @@ def submit_report(annotations):
       "Content-Type": "application/json"
     }
 
-    urllib.request.Request(url, method="POST",
+    req = urllib.request.Request(url, method="POST",
                            data=annotations, headers=headers)
     response = urllib.request.urlopen(req)
     print(response.read().decode('UTF-8'))
