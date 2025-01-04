@@ -4,6 +4,15 @@
 
 set -euo pipefail
 
+if [ $# -ne 2 ]
+then
+	echo "Usage: $0 <directory to lint> <path to roles>"
+	exit 2
+fi
+
+dir="${1:-}"
+roles_path="${2:-}"
+
 # remove any vault files as they can't be decrypted
 find ./ -name vault.yml -delete
 
@@ -11,7 +20,10 @@ find ./ -name vault.yml -delete
 find ./ -name ansible.cfg -delete
 
 # make roles work with existing paths
-export ANSIBLE_ROLES_PATH=/ansible/roles/
+export ANSIBLE_ROLES_PATH="${roles_path}"
+
+# make sure we're in the correct dir
+cd "${dir}"
 
 # check syntax
 ansible-playbook -i inventories/prod/ --syntax-check site.yml
