@@ -56,7 +56,7 @@ def convert_annotations(input_file, prepend_path):
         message = line_match.group(3)
 
         annotations.append({
-            "external_id": "ansible-lint-annotation%d" % len(annotations)+1,
+            "external_id": "ansible-lint-annotation%d" % (len(annotations)+1,),
             "title": "linting report",
             "annotation_type": "CODE_SMELL",
             "summary": message,
