@@ -47,8 +47,10 @@ def convert_annotations(
             continue
 
         # path must be relative
-        prepend_path = prepend_path.strip('/') + '/'
-        path = prepend_path.strip('/') + line_match.group(1).lstrip('/')
+        prepend_path = prepend_path.strip('/')
+        if prepend_path != '':
+            prepend_path += '/'
+        path = prepend_path + line_match.group(1).lstrip('/')
         line = int(line_match.group(2))
         message = line_match.group(3)
 
