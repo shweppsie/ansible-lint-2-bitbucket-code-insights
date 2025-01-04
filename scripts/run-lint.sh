@@ -32,4 +32,4 @@ ansible-playbook -i inventories/prod/ --syntax-check site.yml
 ansible-lint site.yml -p | tee /tmp/out.txt
 
 # push report to bitbucket
-bitbucket_upload.py --path-prepend /ansible/playbooks/servers/ /tmp/out.txt
+/usr/local/bin/bitbucket_upload.py --path-prepend /ansible/playbooks/servers/ /tmp/out.txt
