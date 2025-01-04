@@ -90,7 +90,7 @@ def submit_report(annotations):
 
     # submit report
     jsondata = json.dumps(report).encode('UTF-8')
-    url = f"http://api.bitbucket.org/2.0/repositories/{repo_owner}/{repo_slug}/commit/{commit}/reports/ansible=lint-001"
+    url = f"http://api.bitbucket.org/2.0/repositories/{repo_owner}/{repo_slug}/commit/{commit}/reports/ansible-lint-001"
     req = urllib.request.Request(url, method="PUT",
                            data=jsondata, headers=headers)
     try:
@@ -106,7 +106,7 @@ def submit_report(annotations):
 
     # submit annotations
     jsondata = json.dumps(annotations).encode('UTF-8')
-    url = f"http://api.bitbucket.org/2.0/repositories/{repo_owner}/{repo_slug}/commit/{commit}/reports/ansible=lint-001/annotations"
+    url = f"http://api.bitbucket.org/2.0/repositories/{repo_owner}/{repo_slug}/commit/{commit}/reports/ansible-lint-001/annotations"
     req = urllib.request.Request(url, method="POST",
                            data=jsondata, headers=headers)
 
